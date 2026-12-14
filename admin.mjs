@@ -14,12 +14,6 @@ const PRODUCT_GROUPS = [
       { title: "Monitor", detail: "Acompanhamento pelo sistema Acervo", destination: "acervo", category: "Módulo", icon: "◉" },
       { title: "Revista", detail: "Revista digital disponível pelo Acervo", destination: "acervo", category: "Módulo", icon: "▱" }
     ]
-  },
-  {
-    id: "enquadrilhos",
-    title: "Enquadrilhos",
-    description: "Aplicativo independente, com acessos e permissões próprios.",
-    items: []
   }
 ];
 const PRODUCTS = PRODUCT_GROUPS.flatMap((group) => group.items.map((product) => ({ ...product, group: group.id })));
@@ -273,20 +267,14 @@ function renderOverview(container) {
 }
 
 function renderSites(container) {
-  sectionIntro(container, "PRODUTOS E SISTEMAS", "Sites e acessos", "Os serviços estão organizados por produto; os acessos de cada grupo serão gerenciados separadamente.");
+  sectionIntro(container, "PRODUTOS E SISTEMAS", "Sites e acessos", "Serviços e módulos do colégio disponíveis nesta central.");
   PRODUCT_GROUPS.forEach((group) => {
     const section = el("section", "admin-content-section");
     section.append(el("div", "admin-section-heading", group.title));
     section.append(el("p", "admin-muted", group.description));
-    if (group.items.length) {
-      const grid = el("div", "admin-product-grid");
-      group.items.forEach((product) => grid.append(productCard(product)));
-      section.append(grid);
-    } else {
-      const placeholder = el("article", "admin-info-card admin-group-placeholder");
-      placeholder.append(el("p", "admin-eyebrow", "APLICATIVO INDEPENDENTE"), el("h2", "", "Espaço de acesso do Enquadrilhos"), el("p", "admin-muted", "O grupo fica separado do Colégio. A conexão de login e o gerenciamento de permissões serão habilitados quando o aplicativo estiver integrado."));
-      section.append(placeholder);
-    }
+    const grid = el("div", "admin-product-grid");
+    group.items.forEach((product) => grid.append(productCard(product)));
+    section.append(grid);
     container.append(section);
   });
 }
@@ -304,7 +292,7 @@ async function renderSettings(container) {
   cards.append(
     settingCard("◎", "Conta e segurança", "Perfil administrativo e proteção da sessão.", "Central de login"),
     settingCard("♙", "Usuários e permissões", "Acessos individuais separados por produto.", "Gerenciar contas"),
-    settingCard("▧", "Sites e produtos", "Acervo e Enquadrilhos em áreas próprias.", "2 grupos"),
+    settingCard("▧", "Sites e produtos", "Acervo, Reprografia e módulos do colégio.", "1 grupo"),
     settingCard("✓", "Aprovações", "Solicitações administrativas que aguardam decisão.", "Área preparada"),
     settingCard("↻", "Histórico de alterações", "Novidades e mudanças publicadas nos sistemas.", "Ver alterações")
   );
@@ -468,12 +456,7 @@ async function renderUsers(container) {
   userList.append(el("p", "admin-muted", "Carregando contas…"));
   college.append(userList);
 
-  const enquadrilhos = el("section", "admin-content-section");
-  enquadrilhos.append(el("div", "admin-section-heading", "Enquadrilhos"));
-  const pending = el("article", "admin-info-card admin-group-placeholder");
-  pending.append(el("p", "admin-eyebrow", "GESTÃO SEPARADA"), el("h2", "", "Contas e permissões do Enquadrilhos"), el("p", "admin-muted", "A gestão ficará isolada das contas do Colégio. O aplicativo ainda precisa de autenticação e API próprias para que essas permissões sejam efetivamente aplicadas."));
-  enquadrilhos.append(pending);
-  container.append(college, enquadrilhos, notice);
+  container.append(college, notice);
 
   let accounts = [];
   let unitsList = [];
